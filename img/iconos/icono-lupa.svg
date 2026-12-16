@@ -1,0 +1,6 @@
+<!-- icono-lupa.svg (clase sugerida: .icon-lupa), 24x24 px. Uso: encabezado (buscador) en todas las páginas. -->
+<svg class="icon-lupa" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <circle cx="10.5" cy="10.5" r="7.2" fill="#FFF7E8" stroke="#A995D5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16.2 16.2 L21 21" fill="none" stroke="#83C9E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="8.4" cy="8.4" r="1.4" fill="#FF8FA3"/>
+</svg>

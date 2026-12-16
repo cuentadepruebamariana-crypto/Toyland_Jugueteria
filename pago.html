@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toyland | Pago</title>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/productos.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="barra-superior" role="note" aria-label="Informacion superior">
+    <div class="barra-superior__contenido contenedor">
+      <span><a href="tel:+51989895552" style="color: var(--color-texto); text-decoration: underline;">+51 989 895 552</a></span>
+      <span>Lun a Sab 9:00 am - 8:00 pm</span>
+      <a href="contacto.html">Contactanos</a>
+    </div>
+  </div>
+  <header class="encabezado" role="banner">
+    <div class="encabezado__contenido">
+      <a class="logo" href="index.html" aria-label="Toyland - Inicio">
+        <img src="img/logo.jpg" alt="Toyland logo">
+      </a>
+      <form class="buscador" action="tienda.html" method="get" role="search" aria-label="Buscar en la tienda">
+        <label for="buscador-input-pago" style="position:absolute;left:-9999px;">Buscar juguetes</label>
+        <input class="buscador__input" id="buscador-input-pago" name="q" type="search" placeholder="Buscar juguetes...">
+        <button class="buscador__btn" type="submit" aria-label="Buscar">
+          <svg class="icon-lupa" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <circle cx="10.5" cy="10.5" r="7.2" fill="#FFF7E8" stroke="#A995D5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16.2 16.2 L21 21" fill="none" stroke="#83C9E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="8.4" cy="8.4" r="1.4" fill="#FF8FA3"/>
+          </svg>
+        </button>
+      </form>
+      <span id="header-auth-area">
+        <a class="enlace-ingreso" href="login.html">
+          <svg class="icon-user" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8.2" r="4.1" fill="#FFF7E8" stroke="#A995D5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.8 20.2c0-3.6 3.2-6.1 7.2-6.1s7.2 2.5 7.2 6.1" fill="#A995D5" stroke="#A995D5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.2 9.2c.8.8 2.8.8 3.6 0" fill="none" stroke="#4A3B5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Ingresar</span>
+        </a>
+      </span>
+      <a class="carrito" href="carrito.html" aria-label="Ir al carrito de compras">
+        <svg viewBox="0 0 28 28" width="28" height="28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect x="4" y="8" width="18" height="14" rx="2.5" fill="#A995D5" stroke="#4A3B5C" stroke-width="1.8"/>
+          <path d="M8 8c0-3 2.4-5 6-5s6 2 6 5" fill="none" stroke="#4A3B5C" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M7 12h14" fill="none" stroke="#FFCF56" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span id="contador-carrito">0</span>
+        <span id="total-carrito">S/ 0.00</span>
+      </a>
+    </div>
+  </header>
+  <nav class="menu-principal" aria-label="Menu principal">
+    <ul class="menu-principal__lista">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="tienda.html">Tienda</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="carrito.html">Carrito</a></li>
+      <li><a href="login.html">Mi cuenta</a></li>
+    </ul>
+  </nav>
+  <main class="contenedor" style="padding-top:24px; padding-bottom:24px;">
+    <h1>Finalizar compra</h1>
+    <div id="pago-aviso-sesion" style="display:none; background:#FFF7E8; border:1px solid #A995D5; border-radius:12px; padding:16px; margin-bottom:16px;">
+      <p style="margin:0 0 8px 0;"><strong>Necesitas iniciar sesion</strong> para continuar con el pago.</p>
+      <a class="btn" href="login.html">Ir a iniciar sesion</a>
+    </div>
+    <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:20px; align-items:start;">
+      <section aria-label="Datos de entrega y pago">
+        <div style="background:#fff; border-radius:16px; box-shadow:0 8px 20px rgba(74,59,92,0.12); padding:16px; margin-bottom:16px;">
+          <h2 style="margin-top:0;">Datos de entrega</h2>
+          <p style="margin-bottom:10px;"><label for="pago-nombre">Nombre completo *</label><br>
+            <input id="pago-nombre" type="text" required placeholder="Tu nombre completo" style="width:100%; padding:10px; border:2px solid #A995D5; border-radius:12px;">
+          </p>
+          <p style="margin-bottom:10px;"><label for="pago-direccion">Direccion *</label><br>
+            <input id="pago-direccion" type="text" required placeholder="Av. Ejemplo 123, Ilo" style="width:100%; padding:10px; border:2px solid #A995D5; border-radius:12px;">
+          </p>
+          <p style="margin-bottom:0;"><label for="pago-telefono">Telefono *</label><br>
+            <input id="pago-telefono" type="tel" required maxlength="9" placeholder="900000000" style="width:100%; padding:10px; border:2px solid #A995D5; border-radius:12px;">
+          </p>
+        </div>
+        <div style="background:#fff; border-radius:16px; box-shadow:0 8px 20px rgba(74,59,92,0.12); padding:16px;">
+          <h2 style="margin-top:0;">Metodo de pago (simulado)</h2>
+          <fieldset style="border:2px solid rgba(169,149,213,0.45); border-radius:14px; padding:12px; margin-bottom:12px;">
+            <legend><label><input type="radio" name="metodoPago" value="yape" checked> Yape</label></legend>
+            <p style="margin:8px 0;">Ingresa el codigo de operacion (simulado).</p>
+            <input type="text" placeholder="Codigo de operacion" style="width:100%; padding:10px; border:2px solid #A995D5; border-radius:12px;">
+          </fieldset>
+          <fieldset style="border:2px solid rgba(169,149,213,0.45); border-radius:14px; padding:12px; margin-bottom:12px;">
+            <legend><label><input type="radio" name="metodoPago" value="plin"> Plin</label></legend>
+            <p style="margin:8px 0;">Ingresa el codigo de operacion (simulado).</p>
+            <input type="text" placeholder="Codigo de operacion" style="width:100%; padding:10px; border:2px solid #A995D5; border-radius:12px;">
+          </fieldset>
+          <fieldset style="border:2px solid rgba(169,149,213,0.45); border-radius:14px; padding:12px;">
+            <legend><label><input type="radio" name="metodoPago" value="visa"> Visa</label></legend>
+            <p style="margin:8px 0;"><label>Numero de tarjeta</label><br><input type="text" maxlength="19" placeholder="4111 1111 1111 1111" style="width:100%; padding:10px; border:2px solid #A995D5; border-radius:12px;"></p>
+            <p style="margin:8px 0; display:flex; gap:10px;"><span style="flex:1;"><label>Vencimiento</label><br><input type="text" maxlength="5" placeholder="MM/AA" style="width:100%; padding:10px; border:2px solid #A995D5; border-radius:12px;"></span><span style="flex:1;"><label>CVV</label><br><input type="text" maxlength="4" placeholder="123" style="width:100%; padding:10px; border:2px solid #A995D5; border-radius:12px;"></span></p>
+          </fieldset>
+          <p class="texto-pequeno" style="margin-top:12px;">Los datos de pago son simulados y no se envian a ningun servidor.</p>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn" type="button" id="btn-confirmar-pago">Confirmar pedido</button>
+          <a class="btn btn-secundario" href="carrito.html">Volver al carrito</a>
+        </div>
+      </section>
+      <aside style="background:#fff; border-radius:16px; box-shadow:0 8px 20px rgba(74,59,92,0.12); padding:16px;">
+        <h2 style="margin-top:0;">Resumen del pedido</h2>
+        <div id="pago-resumen"></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="pie-pagina" role="contentinfo">
+    <div class="pie-pagina__grid">
+      <div>
+        <h3>Toyland</h3>
+        <p>Jugueteria con productos para todas las edades en Ilo.</p>
+      </div>
+      <div>
+        <h3>Enlaces</h3>
+        <ul>
+          <li><a href="tienda.html">Tienda</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="carrito.html">Carrito</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <p>Direccion: Ilo, Peru</p>
+        <p>Tel: <a href="tel:+51989895552" style="color:#EAF6FF;">+51 989 895 552</a></p>
+        <p>Correo: <a href="mailto:toyland_jugueteria@yopmail.com" style="color:#EAF6FF;">toyland_jugueteria@yopmail.com</a></p>
+        <p>Horario: Lun a Sab 9:00 am - 8:00 pm</p>
+      </div>
+      <div>
+        <h3>Redes sociales</h3>
+        <div class="pie-pagina__redes">
+          <a href="https://wa.me/51989895552?text=Hola%2C%20me%20gustar%C3%ADa%20contactarme%20con%20un%20asistente%20de%20Toyland%20para%20m%C3%A1s%20informaci%C3%B3n" aria-label="WhatsApp Toyland" target="_blank" rel="noopener">
+            <img src="img/iconos/icono-whatsapp.svg" alt="" width="32" height="32">
+          </a>
+        </div>
+        <h3>Metodos de pago</h3>
+        <div class="pie-pagina__pagos">
+          <span style="display:inline-block; padding:6px 10px; border-radius:10px; background:#FFFFFF; color:#4A3B5C; font-family:var(--font-titulos); font-weight:700;">Yape</span>
+          <span style="display:inline-block; padding:6px 10px; border-radius:10px; background:#FFFFFF; color:#4A3B5C; font-family:var(--font-titulos); font-weight:700;">Plin</span>
+          <span style="display:inline-block; padding:6px 10px; border-radius:10px; background:#FFFFFF; color:#4A3B5C; font-family:var(--font-titulos); font-weight:700;">Visa</span>
+        </div>
+      </div>
+    </div>
+    <div class="contenedor" style="padding:12px 0; text-align:center;">
+      <small>&copy; 2026 Toyland. Todos los derechos reservados.</small>
+    </div>
+  </footer>
+</body>
+</html>

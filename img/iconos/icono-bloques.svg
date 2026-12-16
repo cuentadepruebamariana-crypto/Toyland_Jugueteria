@@ -1,0 +1,7 @@
+<!-- icono-bloques.svg (clase sugerida: .icon-bloques), 28x28 px. Uso: franja de beneficios en index.html (Juegos educativos). -->
+<svg class="icon-bloques" viewBox="0 0 28 28" width="28" height="28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <rect x="4" y="13" width="11" height="10" rx="2.2" fill="#FFCF56" stroke="#4A3B5C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="10" y="5" width="11" height="10" rx="2.2" fill="#A995D5" stroke="#4A3B5C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="22.2" cy="20.2" r="3.2" fill="#FF8FA3" stroke="#4A3B5C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="13.5" y="13" width="2.8" height="2.8" rx="0.8" fill="#83C9E8"/>
+</svg>

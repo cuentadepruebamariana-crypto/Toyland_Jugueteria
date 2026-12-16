@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toyland | Ingresar</title>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/productos.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="barra-superior" role="note" aria-label="Informacion superior">
+    <div class="barra-superior__contenido contenedor">
+      <span><a href="tel:+51989895552" style="color: var(--color-texto); text-decoration: underline;">+51 989 895 552</a></span>
+      <span>Lun a Sab 9:00 am - 8:00 pm</span>
+      <a href="contacto.html">Contactanos</a>
+    </div>
+  </div>
+  <header class="encabezado" role="banner">
+    <div class="encabezado__contenido">
+      <a class="logo" href="index.html" aria-label="Toyland - Inicio">
+        <img src="img/logo.jpg" alt="Toyland logo">
+      </a>
+      <form class="buscador" action="tienda.html" method="get" role="search" aria-label="Buscar en la tienda">
+        <label for="buscador-input-login" style="position:absolute;left:-9999px;">Buscar juguetes</label>
+        <input class="buscador__input" id="buscador-input-login" name="q" type="search" placeholder="Buscar juguetes...">
+        <button class="buscador__btn" type="submit" aria-label="Buscar">
+          <svg class="icon-lupa" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <circle cx="10.5" cy="10.5" r="7.2" fill="#FFF7E8" stroke="#A995D5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16.2 16.2 L21 21" fill="none" stroke="#83C9E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="8.4" cy="8.4" r="1.4" fill="#FF8FA3"/>
+          </svg>
+        </button>
+      </form>
+      <span id="header-auth-area">
+        <a class="enlace-ingreso" href="login.html">
+          <svg class="icon-user" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8.2" r="4.1" fill="#FFF7E8" stroke="#A995D5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.8 20.2c0-3.6 3.2-6.1 7.2-6.1s7.2 2.5 7.2 6.1" fill="#A995D5" stroke="#A995D5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.2 9.2c.8.8 2.8.8 3.6 0" fill="none" stroke="#4A3B5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Ingresar</span>
+        </a>
+      </span>
+      <a class="carrito" href="carrito.html" aria-label="Ir al carrito de compras">
+        <svg viewBox="0 0 28 28" width="28" height="28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect x="4" y="8" width="18" height="14" rx="2.5" fill="#A995D5" stroke="#4A3B5C" stroke-width="1.8"/>
+          <path d="M8 8c0-3 2.4-5 6-5s6 2 6 5" fill="none" stroke="#4A3B5C" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M7 12h14" fill="none" stroke="#FFCF56" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span id="contador-carrito">0</span>
+        <span id="total-carrito">S/ 0.00</span>
+      </a>
+    </div>
+  </header>
+  <nav class="menu-principal" aria-label="Menu principal">
+    <ul class="menu-principal__lista">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="tienda.html">Tienda</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="carrito.html">Carrito</a></li>
+      <li><a class="activo" href="login.html">Mi cuenta</a></li>
+    </ul>
+  </nav>
+  <main class="contenedor" style="padding-top:24px; padding-bottom:24px;">
+    <h1>Mi cuenta</h1>
+    <div id="account-forms">
+      <p>Accede a tu cuenta o crea una nueva para una mejor experiencia en Toyland.</p>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:20px; align-items:start;">
+        <section aria-label="Iniciar sesion" style="background:#fff; border-radius:16px; box-shadow:0 8px 20px rgba(74,59,92,0.12); padding:16px;">
+          <h2 style="margin-top:0;">Iniciar sesion</h2>
+          <form id="form-login" action="#" method="post">
+            <p style="margin-bottom:10px;">
+              <label for="login-email">Correo electronico *</label><br>
+              <input id="login-email" name="email" type="email" required placeholder="tucorreo@ejemplo.com" style="width:100%; padding:10px; border:2px solid #A995D5; border-radius:12px;">
+            </p>
+            <p style="margin-bottom:10px;">
+              <label for="login-password">Contrasena *</label><br>
+              <input id="login-password" name="password" type="password" required minlength="6" placeholder="Minimo 6 caracteres" style="width:100%; padding:10px; border:2px solid #A995D5; border-radius:12px;">
+            </p>
+            <p id="login-error" style="color:#c0392b; min-height:1.2em;"></p>
+            <button class="btn" type="submit" style="width:100%;">Ingresar</button>
+          </form>
+        </section>
+        <section aria-label="Crear cuenta" style="background:#fff; border-radius:16px; box-shadow:0 8px 20px rgba(74,59,92,0.12); padding:16px;">
+          <h2 style="margin-top:0;">Crear cuenta</h2>
+          <form id="form-registro" action="#" method="post">
+            <p style="margin-bottom:10px;">
+              <label for="reg-nombre">Nombre completo *</label><br>
+              <input id="reg-nombre" name="nombreCompleto" type="text" required placeholder="Tu nombre" style="width:100%; padding:10px; border:2px solid #A995D5; border-radius:12px;">
+            </p>
+            <p id="reg-error-nombre" style="color:#c0392b; min-height:1.2em; margin:0 0 6px 0;"></p>
+            <p style="margin-bottom:10px;">
+              <label for="reg-email">Correo electronico *</label><br>
+              <input id="reg-email" name="email" type="email" required placeholder="tucorreo@ejemplo.com" style="width:100%; padding:10px; border:2px solid #A995D5; border-radius:12px;">
+            </p>
+            <p id="reg-error-email" style="color:#c0392b; min-height:1.2em; margin:0 0 6px 0;"></p>
+            <p style="margin-bottom:10px;">
+              <label for="reg-password">Contrasena *</label><br>
+              <input id="reg-password" name="password" type="password" required minlength="6" placeholder="Minimo 6 caracteres" style="width:100%; padding:10px; border:2px solid #A995D5; border-radius:12px;">
+            </p>
+            <p id="reg-error-password" style="color:#c0392b; min-height:1.2em; margin:0 0 6px 0;"></p>
+            <button class="btn" type="submit" style="width:100%;">Crear mi cuenta</button>
+          </form>
+        </section>
+      </div>
+    </div>
+    <div id="account-panel" style="display:none;"></div>
+  </main>
+  <footer class="pie-pagina" role="contentinfo">
+    <div class="pie-pagina__grid">
+      <div>
+        <h3>Toyland</h3>
+        <p>Jugueteria con productos para todas las edades en Ilo.</p>
+      </div>
+      <div>
+        <h3>Enlaces</h3>
+        <ul>
+          <li><a href="tienda.html">Tienda</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="carrito.html">Carrito</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <p>Direccion: Ilo, Peru</p>
+        <p>Tel: <a href="tel:+51989895552" style="color:#EAF6FF;">+51 989 895 552</a></p>
+        <p>Correo: <a href="mailto:toyland_jugueteria@yopmail.com" style="color:#EAF6FF;">toyland_jugueteria@yopmail.com</a></p>
+        <p>Horario: Lun a Sab 9:00 am - 8:00 pm</p>
+      </div>
+      <div>
+        <h3>Redes sociales</h3>
+        <div class="pie-pagina__redes">
+          <a href="https://wa.me/51989895552?text=Hola%2C%20me%20gustar%C3%ADa%20contactarme%20con%20un%20asistente%20de%20Toyland%20para%20m%C3%A1s%20informaci%C3%B3n" aria-label="WhatsApp Toyland" target="_blank" rel="noopener">
+            <img src="img/iconos/icono-whatsapp.svg" alt="" width="32" height="32">
+          </a>
+        </div>
+        <h3>Metodos de pago</h3>
+        <div class="pie-pagina__pagos">
+          <span style="display:inline-block; padding:6px 10px; border-radius:10px; background:#FFFFFF; color:#4A3B5C; font-family:var(--font-titulos); font-weight:700;">Yape</span>
+          <span style="display:inline-block; padding:6px 10px; border-radius:10px; background:#FFFFFF; color:#4A3B5C; font-family:var(--font-titulos); font-weight:700;">Plin</span>
+          <span style="display:inline-block; padding:6px 10px; border-radius:10px; background:#FFFFFF; color:#4A3B5C; font-family:var(--font-titulos); font-weight:700;">Visa</span>
+        </div>
+      </div>
+    </div>
+    <div class="contenedor" style="padding:12px 0; text-align:center;">
+      <small>&copy; 2026 Toyland. Todos los derechos reservados.</small>
+    </div>
+  </footer>
+</body>
+</html>

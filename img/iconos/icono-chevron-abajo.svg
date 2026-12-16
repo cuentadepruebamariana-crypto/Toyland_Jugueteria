@@ -1,0 +1,4 @@
+<!-- icono-chevron-abajo.svg (clase sugerida: .icon-chevron), 20x20 px. Uso: indicadores de menú desplegable si se usan (opcional). -->
+<svg class="icon-chevron" viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <path d="M6 9l6 7 6-7" fill="none" stroke="#A995D5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

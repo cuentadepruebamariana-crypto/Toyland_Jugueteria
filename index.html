@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<!-- =========================================================
+     Toyland - index.html (Página INICIO)
+     Comentarios por bloques para sustentación.
+     Estructura semántica: header, nav, main, section, article, footer.
+     Reglas: enlaces relativos, TEXTOPENDIENTE para provisionales, clases de css/estilos.css.
+     ========================================================= -->
+<html lang="es">
+<head>
+  <!-- Metadatos básicos -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toyland | Juguetería</title>
+
+  <!-- Favicon (32x32) -->
+  <link rel="icon" href="img/favicon.png">
+
+  <!-- Estilos globales -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- JS principal (carrito/contador). No inventar lógica aquí. -->
+  <script src="js/productos.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- =========================
+       1) BARRA SUPERIOR
+       Semántica: dentro de header global se usa un div con clase; aquí como bloque superior.
+       ========================= -->
+  <div class="barra-superior" role="note" aria-label="Información superior">
+    <div class="barra-superior__contenido contenedor">
+      <!-- Teléfono ficticio -->
+      <span>
+        <a href="tel:+51989895552" style="color: var(--color-texto); text-decoration: underline;">☎ +51 989 895 552</a>
+      </span>
+      <!-- Horario -->
+      <span>Lun a Sáb 9:00 am - 8:00 pm</span>
+      <!-- Enlace a contacto -->
+      <a href="contacto.html">Contáctanos</a>
+    </div>
+  </div>
+
+  <!-- =========================
+       2) ENCABEZADO (header)
+       Semántica: <header> para cabecera del sitio.
+       ========================= -->
+  <header class="encabezado" role="banner">
+    <div class="encabezado__contenido">
+      <!-- Logo (50px de alto) -->
+      <a class="logo" href="index.html" aria-label="Toyland - Inicio">
+        <img src="img/logo.jpg" alt="Toyland - juguetería">
+      </a>
+
+      <!-- Buscador -->
+      <form class="buscador" action="tienda.html" method="get" role="search" aria-label="Buscar en la tienda">
+        <label for="buscador-input" style="position:absolute;left:-9999px;">Buscar juguetes</label>
+        <input class="buscador__input" id="buscador-input" name="q" type="search" placeholder="Buscar juguetes...">
+        <button class="buscador__btn" type="submit" aria-label="Buscar">
+          <!-- Lupa SVG inline (estilo del proyecto) -->
+          <svg class="icon-lupa" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <circle cx="10.5" cy="10.5" r="7.2" fill="#FFF7E8" stroke="#A995D5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16.2 16.2 L21 21" fill="none" stroke="#83C9E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="8.4" cy="8.4" r="1.4" fill="#FF8FA3"/>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Enlace Ingresar con personita SVG -->
+      <span id="header-auth-area">
+        <a class="enlace-ingreso" href="login.html">
+          <svg class="icon-user" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8.2" r="4.1" fill="#FFF7E8" stroke="#A995D5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.8 20.2c0-3.6 3.2-6.1 7.2-6.1s7.2 2.5 7.2 6.1" fill="#A995D5" stroke="#A995D5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.2 9.2c.8.8 2.8.8 3.6 0" fill="none" stroke="#4A3B5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Ingresar</span>
+        </a>
+      </span>
+
+      <!-- Carrito con contador y total -->
+      <a class="carrito" href="carrito.html" aria-label="Ir al carrito de compras">
+        <!-- Ícono carrito (estilo simple) -->
+        <svg viewBox="0 0 28 28" width="28" height="28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect x="4" y="8" width="18" height="14" rx="2.5" fill="#A995D5" stroke="#4A3B5C" stroke-width="1.8"/>
+          <path d="M8 8c0-3 2.4-5 6-5s6 2 6 5" fill="none" stroke="#4A3B5C" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M7 12h14" fill="none" stroke="#FFCF56" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span id="contador-carrito">0</span>
+        <span id="total-carrito">S/ 0.00</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- =========================
+       3) MENÚ PRINCIPAL (nav)
+       Semántica: <nav> para navegación principal.
+       ========================= -->
+  <nav class="menu-principal" aria-label="Menú principal">
+    <ul class="menu-principal__lista">
+      <li><a class="activo" href="index.html">Inicio</a></li>
+      <li><a href="tienda.html">Tienda</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="carrito.html">Carrito</a></li>
+      <li><a href="login.html">Mi cuenta</a></li>
+    </ul>
+  </nav>
+
+  <!-- =========================
+       CONTENIDO PRINCIPAL (main)
+       Semántica: <main> agrupa el contenido central de la página.
+       ========================= -->
+  <main>
+    <!-- 4) BANNER PRINCIPAL (section) -->
+    <section class="banner" aria-label="Banner principal">
+      <div class="banner__contenedor" style="background-image: url('img/banner.jpg');">
+        <div class="banner__contenido contenedor">
+          <p style="font-family: var(--font-titulos); color: var(--color-texto); font-weight: 700; margin-bottom: 6px;">
+            Juguetería Toyland
+          </p>
+          <h1>¡Donde comienza la diversión!</h1>
+          <p>Juguetes seguros, coloridos y educativos para niñas y niños de Ilo y todo el Perú.</p>
+          <a class="btn" href="tienda.html">Ver juguetes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) FRANJA DE BENEFICIOS (section) -->
+    <section class="franja-beneficios" aria-label="Beneficios de comprar en Toyland">
+      <div class="franja-beneficios__contenido">
+        <!-- Envíos -->
+        <div class="beneficio">
+          <svg class="icon-envio" viewBox="0 0 28 28" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M2.5 9.5h4" fill="none" stroke="#83C9E8" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M1.5 13.5h4.5" fill="none" stroke="#83C9E8" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M2.8 17.5h3.8" fill="none" stroke="#83C9E8" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="8" y="10.5" width="15" height="12" rx="2.5" fill="#A995D5" stroke="#4A3B5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="7" y="7.5" width="17" height="4.5" rx="2.2" fill="#A995D5" stroke="#4A3B5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15.5 7.5v15" fill="none" stroke="#FFCF56" stroke-width="3" stroke-linecap="round"/>
+            <path d="M8 14.2h15" fill="none" stroke="#FFCF56" stroke-width="3" stroke-linecap="round"/>
+            <path d="M15.5 7.5c-2.2-2.8-5.4-2.2-5.2.4.1 1.6 2.3 2.3 5.2 1" fill="#FFCF56" stroke="#4A3B5C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15.5 7.5c2.2-2.8 5.4-2.2 5.2.4-.1 1.6-2.3 2.3-5.2 1" fill="#FFCF56" stroke="#4A3B5C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Envíos a todo Ilo</span>
+        </div>
+        <!-- Garantía -->
+        <div class="beneficio">
+          <svg class="icon-garantia" viewBox="0 0 28 28" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M14 2.8c3.2 2.5 6.8 3.6 9.6 3.9v7.8c0 5.6-3.8 9.4-9.6 11.7C8.2 23.9 4.4 20.1 4.4 14.5V6.7C7.2 6.4 10.8 5.3 14 2.8z"
+                  fill="#A995D5" stroke="#4A3B5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.2 15.2l3.2 3.3 6.8-7.6" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Garantía incluida</span>
+        </div>
+        <!-- Juegos educativos -->
+        <div class="beneficio">
+          <svg class="icon-bloques" viewBox="0 0 28 28" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <rect x="4" y="13" width="11" height="10" rx="2.2" fill="#FFCF56" stroke="#4A3B5C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="10" y="5" width="11" height="10" rx="2.2" fill="#A995D5" stroke="#4A3B5C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="22.2" cy="20.2" r="3.2" fill="#FF8FA3" stroke="#4A3B5C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="13.5" y="13" width="2.8" height="2.8" rx="0.8" fill="#83C9E8"/>
+          </svg>
+          <span>Juegos educativos</span>
+        </div>
+        <!-- Pagos seguros -->
+        <div class="beneficio">
+          <svg class="icon-pagos" viewBox="0 0 28 28" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <rect x="3.5" y="8.5" width="21" height="14" rx="2.8" fill="#83C9E8" stroke="#4A3B5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="3.5" y="12.2" width="21" height="3.2" fill="#A995D5"/>
+            <rect x="17.5" y="15.8" width="5.2" height="4.6" rx="1.2" fill="#FFCF56" stroke="#4A3B5C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18.6 15.8v-1.6c0-1.1.9-2 2-2s2 .9 2 2v1.6" fill="none" stroke="#4A3B5C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Pagos seguros</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) CATEGORÍAS (accesos rápidos) (section) -->
+    <section class="contenedor" style="padding-top: 24px; padding-bottom: 8px;" aria-label="Categorías de juguetes">
+      <h2>Categorías</h2>
+      <p><!-- TEXTOPENDIENTE: texto breve de categorías -->Explora por tipo de juguete y encuentra el regalo ideal.</p>
+
+      <div class="grilla-productos">
+        <!-- Categoría 1: Juegos de mesa -> Monopoly -->
+        <article class="tarjeta-producto">
+          <img class="tarjeta-producto__img" src="img/productos/adultos/monopoly.jpg" alt="Juego de mesa Monopoly Toyland">
+          <div class="tarjeta-producto__body">
+            <h3 class="tarjeta-producto__nombre">Juegos de mesa</h3>
+            <p class="tarjeta-producto__spec">Diversión en familia</p>
+            <a class="btn" href="tienda.html">Ver en tienda</a>
+          </div>
+        </article>
+        <!-- Categoría 2: Peluches -> perrito -->
+        <article class="tarjeta-producto">
+          <img class="tarjeta-producto__img" src="img/productos/bebes/perrito.jpg" alt="Peluche de perrito Toyland">
+          <div class="tarjeta-producto__body">
+            <h3 class="tarjeta-producto__nombre">Peluches</h3>
+            <p class="tarjeta-producto__spec">Suaves y abrazables</p>
+            <a class="btn" href="tienda.html">Ver en tienda</a>
+          </div>
+        </article>
+        <!-- Categoría 3: Bloques y construcciones -> Lego -->
+        <article class="tarjeta-producto">
+          <img class="tarjeta-producto__img" src="img/productos/adultos/lego.jpg" alt="Set de bloques Lego Toyland">
+          <div class="tarjeta-producto__body">
+            <h3 class="tarjeta-producto__nombre">Bloques y construcciones</h3>
+            <p class="tarjeta-producto__spec">Creatividad sin límites</p>
+            <a class="btn" href="tienda.html">Ver en tienda</a>
+          </div>
+        </article>
+        <!-- Categoría 4: Vehículos -> carro -->
+        <article class="tarjeta-producto">
+          <img class="tarjeta-producto__img" src="img/productos/ninos/carro.jpg" alt="Vehículo de juguete Toyland">
+          <div class="tarjeta-producto__body">
+            <h3 class="tarjeta-producto__nombre">Vehículos</h3>
+            <p class="tarjeta-producto__spec">Acción y aventura</p>
+            <a class="btn" href="tienda.html">Ver en tienda</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7) PRODUCTOS DESTACADOS (section) -->
+    <section class="contenedor" style="padding-top: 24px; padding-bottom: 24px;" aria-label="Productos destacados">
+      <h2>Productos destacados</h2>
+      <p><!-- TEXTOPENDIENTE: texto introductorio de destacados -->Juguetes seleccionados para empezar a explorar Toyland.</p>
+
+      <!--
+        Recordatorio: los IDs p1–p4 deben coincidir con los datos que cargue js/tienda.js.
+        Si tienda.js usa otros IDs, actualízalos aquí y en el JS para mantener consistencia.
+      -->
+      <div class="grilla-productos" id="featured-grid">
+        <!-- Se llena dinámicamente desde js/app.js con productos reales de window.PRODUCTOS -->
+      </div>
+    </section>
+
+    <!-- 8) LLAMADA A CONTACTAR (section) -->
+    <section class="contenedor" aria-label="Llamada a contactar" style="padding-bottom: 24px;">
+      <div style="background-color: #A9D89B; border-radius: 16px; padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <div>
+          <h2 style="margin-bottom: 6px;">¿Tienes dudas?</h2>
+          <p style="margin: 0;">Escríbenos y te ayudamos a elegir el juguete ideal para tu niño o niña.</p>
+        </div>
+        <a class="btn btn-secundario" href="contacto.html">Contáctanos</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       9) PIE DE PÁGINA (footer)
+       Semántica: <footer> para pie del sitio.
+       ========================= -->
+  <footer class="pie-pagina" role="contentinfo">
+    <div class="pie-pagina__grid">
+      <!-- (1) Toyland + mini descripción -->
+      <div>
+        <h3>Toyland</h3>
+        <p><!-- TEXTOPENDIENTE: mini descripción de Toyland -->Jugueteria con productos para ninos y ninas de todas las edades en Ilo./p>
+      </div>
+
+      <!-- (2) Enlaces a páginas -->
+      <div>
+        <h3>Enlaces</h3>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="tienda.html">Tienda</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="carrito.html">Carrito</a></li>
+          <li><a href="login.html">Mi cuenta</a></li>
+        </ul>
+      </div>
+
+      <!-- (3) Contacto ficticio -->
+      <div>
+        <h3>Contacto</h3>
+        <p>Dirección referencial: Ilo, Moquegua (Perú)</p>
+        <p>Tel: <a href="tel:+51989895552" style="color:#EAF6FF;">+51 989 895 552</a></p>
+        <p>Correo: <a href="mailto:toyland_jugueteria@yopmail.com" style="color:#EAF6FF;">toyland_jugueteria@yopmail.com</a></p>
+        <p>Horario: Lun a Sáb 9:00 am - 8:00 pm</p>
+      </div>
+
+      <!-- (4) Redes 32x32 + medios de pago -->
+      <div>
+        <h3>Redes sociales</h3>
+        <div class="pie-pagina__redes">
+          <!-- TEXTOPENDIENTE: perfiles reales -->
+          <a href="https://wa.me/51989895552" aria-label="WhatsApp Toyland" target="_blank" rel="noopener">
+            <svg class="icon-whatsapp" viewBox="0 0 32 32" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <path d="M16 4.5c-6.2 0-11.2 4.6-11.2 10.3 0 2.1.6 4 1.7 5.6L5 27.5l7.3-1.4c1.2.3 2.4.5 3.7.5 6.2 0 11.2-4.6 11.2-10.3S22.2 4.5 16 4.5z"
+                    fill="#FFF7E8" stroke="#A995D5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11.5 11.8c.4-1 1-1 1.4-1h1c.3 0 .6.2.7.5l.7 1.8c.1.3 0 .6-.2.8l-.8.8c.7 1.4 1.8 2.5 3.2 3.2l.8-.8c.2-.2.5-.3.8-.2l1.8.7c.3.1.5.4.5.7v1c0 .4 0 1-1 1.4-1 .4-2.7.2-5.2-2.3s-2.7-4.2-2.3-5.2z"
+                    fill="#A995D5" stroke="#4A3B5C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="https://facebook.com" aria-label="Facebook Toyland">
+            <svg class="icon-facebook" viewBox="0 0 32 32" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <circle cx="16" cy="16" r="12.5" fill="#FFF7E8" stroke="#A995D5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18.2 10.5h-1.8c-1.4 0-2.4 1-2.4 2.4v2h-1.9v2.8H14v7.2h3v-7.2h2.3l.4-2.8H17v-1.6c0-.6.3-.9.9-.9h1.3v-2.4z"
+                    fill="#A995D5" stroke="#4A3B5C" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="https://instagram.com" aria-label="Instagram Toyland">
+            <svg class="icon-instagram" viewBox="0 0 32 32" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <rect x="5.5" y="5.5" width="21" height="21" rx="5.5" fill="#FFF7E8" stroke="#A995D5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="16" cy="16" r="4.8" fill="#FFF7E8" stroke="#A995D5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="22.2" cy="9.8" r="1.4" fill="#FF8FA3"/>
+            </svg>
+          </a>
+        </div>
+
+        <h3>Medios de pago</h3>
+        <div class="pie-pagina__pagos">
+          <!-- TEXTOPENDIENTE: logos oficiales sin modificar (32px alto aprox.) -->
+          <span style="display:inline-block; padding:6px 10px; border-radius:10px; background:#FFFFFF; color:#4A3B5C; font-family:var(--font-titulos); font-weight:700;">Yape</span>
+          <span style="display:inline-block; padding:6px 10px; border-radius:10px; background:#FFFFFF; color:#4A3B5C; font-family:var(--font-titulos); font-weight:700;">Plin</span>
+          <span style="display:inline-block; padding:6px 10px; border-radius:10px; background:#FFFFFF; color:#4A3B5C; font-family:var(--font-titulos); font-weight:700;">Visa</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- Modal producto (global) -->
+  <div id="modal-producto" class="modal" hidden aria-hidden="true">
+    <div class="modal__contenido" role="dialog" aria-labelledby="modal-nombre" aria-modal="true">
+      <button id="modal-close-btn" class="modal__cerrar" type="button" aria-label="Cerrar">×</button>
+      <div class="modal__grid">
+        <div class="modal__img-wrap">
+          <img id="modal-img" src="" alt="">
+        </div>
+        <div class="modal__info">
+          <h2 id="modal-nombre">Nombre</h2>
+          <p id="modal-precio" class="modal__precio">S/ 0.00</p>
+          <p id="modal-descripcion">Descripción</p>
+          <button class="btn" type="button" id="modal-agregar" data-id="">Añadir al carrito</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
